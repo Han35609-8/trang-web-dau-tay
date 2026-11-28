@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F9FAFB" />
+    <meta name="description" content="Thử parser và chuyển động F2L độc lập: chọn case, xem setup, phát từng bước và kiểm tra các ký hiệu xoay." />
+    <link rel="icon" type="image/svg+xml" href="/trang-web-dau-tay/favicon.svg" />
+    <title>CubeKitVIP | Test logic F2L</title>
+    <script type="module" crossorigin src="/trang-web-dau-tay/assets/f2lTest-Bfw-rGzP.js"></script>
+    <link rel="modulepreload" crossorigin href="/trang-web-dau-tay/assets/preload-helper-BWVo-1gn.js">
+    <link rel="modulepreload" crossorigin href="/trang-web-dau-tay/assets/scrambleNet-nJucG7bj.js">
+    <link rel="modulepreload" crossorigin href="/trang-web-dau-tay/assets/last-layer-C0IotLLp.js">
+    <link rel="modulepreload" crossorigin href="/trang-web-dau-tay/assets/three-By6ByXLA.js">
+    <link rel="modulepreload" crossorigin href="/trang-web-dau-tay/assets/cube-player-DT1jFYAj.js">
+    <link rel="stylesheet" crossorigin href="/trang-web-dau-tay/assets/f2lTest-D6wgRwTM.css">
+  </head>
+  <body class="f2l-test-route">
+    <a href="#test-workspace" class="skip-link">Đến nội dung chính</a>
+    <header class="test-header">
+      <a class="brand" href="/trang-web-dau-tay/#/algorithms"><span class="brand-symbol"><i class="ph ph-cube" aria-hidden="true"></i></span><span>CubeKitVIP</span></a>
+      <a class="secondary-button" href="/trang-web-dau-tay/#/algorithms"><i class="ph ph-arrow-left" aria-hidden="true"></i>Về thư viện</a>
+    </header>
+    <main class="test-workspace" id="test-workspace">
+      <section class="test-intro">
+        <p class="intro-eyebrow"><i class="ph ph-cube-transparent" aria-hidden="true"></i>Logic F2L · Bản thử độc lập</p>
+        <h1>Kiểm tra từng bước xoay.</h1>
+        <p>Chọn case để dựng trạng thái ban đầu. Nhấn Phát để xem khối xoay theo công thức.</p>
+      </section>
+      <div class="test-grid">
+        <section class="test-options" aria-labelledby="test-options-title">
+          <h2 id="test-options-title">Chọn bài thử</h2>
+          <p id="test-source-note" class="test-source-note" role="note">Đang dùng 41 case tham khảo có sẵn. Chưa đối chiếu hai ảnh sách.</p>
+          <label class="test-label" for="test-case">Case F2L</label>
+          <select id="test-case" class="test-input" disabled></select>
+          <button id="test-run" class="primary-button test-run" disabled><i class="ph ph-play-circle" aria-hidden="true"></i>Test F2L 08</button>
+          <p class="test-helper">Nút test nạp lại F2L 08 và phát từ bước đầu.</p>
+          <details class="test-custom">
+            <summary>Thử một chuỗi ký hiệu khác</summary>
+            <form id="test-custom-form">
+              <label class="test-label" for="test-algorithm">Công thức</label>
+              <textarea id="test-algorithm" class="test-input" rows="3" spellcheck="false" required>y' r U2 r' y</textarea>
+              <label class="test-label" for="test-custom-setup">Setup riêng <span>(không bắt buộc)</span></label>
+              <textarea id="test-custom-setup" class="test-input" rows="3" spellcheck="false" placeholder="Để trống để dùng công thức nghịch đảo"></textarea>
+              <p class="test-helper">r / u / f xoay hai lớp; dấu ' đảo chiều; số 2 xoay 180°; x / y / z xoay cả khối.</p>
+              <button id="test-load-custom" class="secondary-button" type="submit" disabled>Nạp chuỗi</button>
+            </form>
+          </details>
+          <p id="test-input-error" class="test-input-error" role="alert" hidden></p>
+          <details class="test-setup-details">
+            <summary>Trạng thái khởi tạo (setup)</summary>
+            <code id="test-setup"></code>
+            <p class="test-helper">Setup được áp dụng ngay trước khi phát. Chọn case luôn dừng ở bước 0.</p>
+          </details>
+        </section>
+        <section class="viewer-card test-viewer" aria-label="Khối 3D kiểm tra công thức">
+          <div class="viewer-heading">
+            <div class="test-viewer-topline"><h2 id="test-selected-case">F2L 08</h2><span id="test-step-count" class="category-badge">8 bước</span></div>
+            <p id="test-case-name">Đang nạp case…</p>
+          </div>
+          <div id="test-stage" class="cube-stage is-inspecting" aria-busy="true">
+            <div class="stage-topline"><span><span class="up-face" aria-hidden="true"></span>U vàng · F đỏ · R xanh dương</span><button id="test-camera" class="icon-button" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn" disabled><i class="ph ph-corners-out" aria-hidden="true"></i></button></div>
+            <div id="test-mount" class="player-mount"></div>
+            <div id="test-loading" class="player-loading" role="status"><div class="loading-cube" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>Đang dựng khối Rubik…</p></div>
+            <div id="test-render-error" class="player-error" role="alert" hidden><i class="ph ph-warning-circle" aria-hidden="true"></i><strong>Chưa thể hiển thị khối 3D</strong><p id="test-render-error-text"></p><button id="test-retry" class="secondary-button">Thử lại</button></div>
+            <div class="stage-bottomline"><span>Kéo để xoay · Cuộn để thu phóng</span></div>
+          </div>
+          <div class="test-playback">
+            <div class="timeline-label"><span id="test-status" role="status" aria-live="polite">Đang tải mô phỏng</span><span><b id="test-current">0</b> / <span id="test-total">8</span> bước</span></div>
+            <div class="test-progress-track" aria-hidden="true"><span id="test-progress"></span></div>
+            <div class="test-controls">
+              <button id="test-reset" class="secondary-button" disabled><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>Đặt lại</button>
+              <button id="test-back" class="icon-button" aria-label="Bước trước" disabled><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+              <button id="test-play" class="play-button" aria-pressed="false" disabled><i class="ph-fill ph-play" aria-hidden="true"></i><span>Phát</span></button>
+              <button id="test-forward" class="icon-button" aria-label="Bước tiếp theo" disabled><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+              <label class="test-speed" for="test-speed">Tốc độ<select id="test-speed" class="test-input" disabled><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+            </div>
+          </div>
+          <div class="algorithm-detail">
+            <div class="detail-heading"><h3>Các bước xoay</h3></div>
+            <div id="test-steps" class="move-tokens" aria-label="Các bước đã parse, bấm để xem từng bước"></div>
+            <p id="test-move-description" class="move-explanation">Chọn một bước để kiểm tra trạng thái khối.</p>
+            <details class="test-parsed-details"><summary>Xem mảng đã parse</summary><pre id="test-parsed"></pre></details>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

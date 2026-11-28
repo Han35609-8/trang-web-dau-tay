@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F9FAFB" />
+    <meta name="description" content="Tra 41 F2L, 57 OLL và 21 PLL với khối Rubik 3D tương tác. Nhấn Play để xem từng bước xoay, điều chỉnh tốc độ và lưu công thức yêu thích." />
+    <link rel="icon" type="image/svg+xml" href="/trang-web-dau-tay/favicon.svg" />
+    <title>CubeKitVIP | Thư viện công thức Rubik 3×3</title>
+    <script>
+      try {
+        const timerRoute = location.hash === '#/timer' || (location.hash !== '#/algorithms' && location.pathname !== '/algorithms' && !new URLSearchParams(location.search).has('case'));
+        const theme = localStorage.getItem(timerRoute ? 'rubik-timer:theme' : 'cubekit-theme');
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <script type="module" crossorigin src="/trang-web-dau-tay/assets/main-7rLvJ02G.js"></script>
+    <link rel="modulepreload" crossorigin href="/trang-web-dau-tay/assets/preload-helper-BWVo-1gn.js">
+    <link rel="stylesheet" crossorigin href="/trang-web-dau-tay/assets/main-DAdD3jvW.css">
+  </head>
+  <body>
+    <a href="#workspace" class="skip-link">Đến nội dung chính</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Thanh điều hướng">
+        <a class="brand" href="/trang-web-dau-tay/#/timer" data-route="timer" aria-label="CubeKitVIP Trang chủ">
+          <span class="brand-symbol"><i class="ph ph-cube" aria-hidden="true"></i></span>
+          <span>CubeKitVIP</span>
+        </a>
+        <div class="sidebar-content">
+          <p class="nav-section-label">Không gian học tập</p>
+          <nav class="nav-list" aria-label="Thư viện">
+            <button class="nav-item is-active" data-mode="all" aria-current="page"><i class="ph ph-squares-four" aria-hidden="true"></i><span>Công thức</span><span class="nav-count" data-algorithm-count>119</span></button>
+            <button class="nav-item" data-mode="saved"><i class="ph ph-bookmark-simple" aria-hidden="true"></i><span>Đã lưu</span><span class="nav-count" data-saved-count>0</span></button>
+            <button class="nav-item" data-mode="learned"><i class="ph ph-check-circle" aria-hidden="true"></i><span>Đã thuộc</span><span class="nav-count" data-learned-count>0</span></button>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <button class="nav-item" data-open-guide><i class="ph ph-book-open-text" aria-hidden="true"></i><span>Ký hiệu xoay</span><i class="ph ph-arrow-up-right nav-arrow" aria-hidden="true"></i></button>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="learning-note">
+            <span class="note-icon"><i class="ph ph-lightbulb" aria-hidden="true"></i></span>
+            <p>Từng bước nhỏ.<br /><strong>Tiến bộ mỗi ngày.</strong></p>
+            <div class="learning-progress-label"><span>Hành trình của bạn</span><span><b data-learned-count>0</b>/<span data-algorithm-count>119</span></span></div>
+            <progress id="learning-progress" max="119" value="0" aria-label="Số công thức đã thuộc">0/119</progress>
+          </div>
+          <div class="sidebar-footer"><span>Cùng bạn luyện tập mỗi ngày.</span><i class="ph ph-cube-transparent" aria-hidden="true"></i></div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar flex items-center justify-between gap-4">
+          <a class="brand mobile-brand" href="/trang-web-dau-tay/#/timer" data-route="timer" aria-label="CubeKitVIP Trang chủ"><span class="brand-symbol"><i class="ph ph-cube" aria-hidden="true"></i></span><span>CubeKitVIP</span></a>
+          <div class="breadcrumb"><span>Không gian học tập</span><i class="ph ph-caret-right" aria-hidden="true"></i><strong>Rubik 3×3</strong></div>
+          <nav class="route-nav app-route-nav" aria-label="Điều hướng chính"><a class="route-link" href="/trang-web-dau-tay/#/timer" data-route="timer"><i class="ph ph-timer" aria-hidden="true"></i>Timer</a><a class="route-link is-active" href="/trang-web-dau-tay/#/algorithms" data-route="algorithms" aria-current="page"><i class="ph ph-books" aria-hidden="true"></i>Công thức</a></nav>
+          <div class="flex items-center gap-2">
+            <button id="open-backup" class="icon-button" aria-label="Sao lưu tiến trình" title="Sao lưu / Nhập tiến trình"><i class="ph ph-cloud-arrow-down" aria-hidden="true"></i></button>
+            <button class="help-button" data-open-guide aria-label="Hướng dẫn"><i class="ph ph-question" aria-hidden="true"></i><span>Hướng dẫn</span></button>
+            <span class="topbar-divider"></span>
+            <button id="theme-toggle" class="icon-button" aria-label="Chuyển giao diện tối" title="Đổi giao diện sáng / tối"><i class="ph ph-moon" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <main class="main-content" id="workspace">
+          <section class="page-intro flex flex-wrap items-center justify-between gap-4" aria-labelledby="page-title">
+            <div>
+              <div class="intro-eyebrow"><span class="mini-grid" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Thư viện công thức</div>
+              <h1 id="page-title">Hiểu từng bước xoay.</h1>
+              <p>Chọn công thức. Quan sát chuyển động. Biến kiến thức thành phản xạ.</p>
+            </div>
+            <div class="puzzle-label"><i class="ph ph-cube" aria-hidden="true"></i><span>Rubik 3×3 <small>Phương pháp CFOP</small></span><i class="ph ph-check-circle" aria-hidden="true"></i></div>
+          </section>
+
+          <nav class="mobile-navigation" aria-label="Thư viện trên di động">
+            <button class="is-active" data-mode="all" aria-current="page"><i class="ph ph-squares-four" aria-hidden="true"></i>Công thức</button>
+            <button data-mode="saved"><i class="ph ph-bookmark-simple" aria-hidden="true"></i>Đã lưu <span data-saved-count>0</span></button>
+            <button data-mode="learned"><i class="ph ph-check-circle" aria-hidden="true"></i>Đã thuộc <span data-learned-count>0</span></button>
+          </nav>
+
+          <div class="workspace-grid grid grid-cols-1 gap-6">
+            <section class="library-panel" aria-labelledby="library-title">
+              <div class="library-tools">
+              <div class="library-topline flex items-center justify-between gap-3">
+                <div class="category-switch" role="group" aria-label="Bộ công thức">
+                  <button data-category="F2L" aria-pressed="false"><span class="category-name">F2L</span><span class="category-count">41</span></button>
+                  <button data-category="OLL" aria-pressed="false"><span class="category-name">OLL</span><span class="category-count">57</span></button>
+                  <button data-category="PLL" class="is-active" aria-pressed="true"><span class="category-name">PLL</span><span class="category-count">21</span></button>
+                </div>
+                <button id="random-case" class="text-button" title="Chọn ngẫu nhiên trong danh sách đang lọc"><i class="ph ph-shuffle" aria-hidden="true"></i>Ngẫu nhiên</button>
+              </div>
+              <div class="library-description"><h2 id="library-title">Hoán vị tầng cuối</h2><p id="category-description">Đưa các mảnh về đúng vị trí để hoàn thành khối Rubik.</p></div>
+              <p id="data-source-note" class="data-source-note">119 case tham khảo · Chưa đối chiếu ảnh sách.</p>
+              <div class="library-filters grid gap-3">
+                <div class="filter-control"><label for="search">Tìm công thức</label><div class="search-field"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="search" type="search" placeholder="Tên, nhóm hoặc ký hiệu..." autocomplete="off" /><kbd>/</kbd><button id="clear-search" class="icon-button" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm" hidden><i class="ph ph-x" aria-hidden="true"></i></button></div></div>
+                <div class="filter-control"><label for="group-filter">Nhóm công thức</label><div class="group-field"><i class="ph ph-funnel-simple" aria-hidden="true"></i><select id="group-filter"><option value="all">Tất cả nhóm</option></select><i class="ph ph-caret-down" aria-hidden="true"></i></div></div>
+              </div>
+              <label class="unlearned-filter"><input id="unlearned-only" type="checkbox" /><span>Chỉ hiện công thức chưa thuộc</span></label>
+              <div class="list-meta flex items-center justify-between"><span id="result-count" role="status">21 công thức</span><span>Chọn để xem 3D <i class="ph ph-arrow-down-right" aria-hidden="true"></i></span></div>
+              </div>
+              <div id="algorithm-list" class="algorithm-list" role="list" tabindex="0" aria-label="Danh sách công thức"></div>
+              <div id="empty-state" class="empty-state" hidden><i class="ph ph-magnifying-glass" aria-hidden="true"></i><h3>Chưa có công thức phù hợp</h3><p id="empty-description">Thử tên khác hoặc bỏ bộ lọc để tìm công thức.</p><button id="clear-filters" class="secondary-button">Xem tất cả</button></div>
+              <div class="library-bottom">
+              <div class="case-navigation" aria-label="Chuyển công thức trong kết quả lọc"><button id="previous-case" class="text-button"><i class="ph ph-arrow-left" aria-hidden="true"></i>Công thức trước</button><span id="case-position">1 / 21</span><button id="next-case" class="text-button">Tiếp theo<i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
+              <div class="library-footnote"><i class="ph ph-info" aria-hidden="true"></i><span id="library-footnote-text">Hình nhìn từ trên. Mặt trước nằm ở phía dưới hình.</span></div>
+              <p id="f2l-source" class="algorithm-source" hidden>Nguồn F2L: <a href="https://www.cuberpal.com/blog/f2l-algorithms" target="_blank" rel="noreferrer">CuberPal</a> và <a href="https://www.speedcubedb.com/a/3x3/F2L" target="_blank" rel="noreferrer">SpeedCubeDB</a>.</p>
+              </div>
+            </section>
+
+            <section class="viewer-column" aria-label="Mô phỏng công thức">
+              <button id="return-library" class="return-library text-button"><i class="ph ph-arrow-left" aria-hidden="true"></i>Về danh sách công thức</button>
+              <div class="viewer-card">
+                <div class="viewer-heading flex items-start justify-between gap-4">
+                  <div><div class="viewer-title-row"><h2 id="selected-name">T Perm</h2><span id="selected-category" class="category-badge">PLL</span></div><p id="selected-description">Hoán đổi 2 góc và 2 cạnh liền kề.</p></div>
+                  <div class="viewer-actions"><button id="share-case" class="icon-button" aria-label="Sao chép liên kết công thức" title="Sao chép liên kết"><i class="ph ph-link" aria-hidden="true"></i></button><button id="selected-save" class="icon-button" aria-label="Lưu T Perm" aria-pressed="false" title="Lưu công thức"><i class="ph ph-bookmark-simple" aria-hidden="true"></i></button></div>
+                </div>
+                <div class="viewer-toolbar"><span id="viewer-mode-label"><i class="ph ph-cube" aria-hidden="true"></i>Mô phỏng 3D</span><div id="view-mode-controls" class="view-mode-controls" role="group" aria-label="Chế độ xem" hidden><button data-view-mode="2d" aria-pressed="true">Xem 2D</button><button data-view-mode="3d" aria-pressed="false">Xem 3D</button></div><button id="solved-view" class="secondary-button solved-button" aria-pressed="false" title="Xem trạng thái hoàn chỉnh" disabled><i class="ph ph-checkerboard" aria-hidden="true"></i><span>Khối chuẩn</span></button></div>
+                <div id="last-layer-controls" class="last-layer-controls" hidden><button id="top-view" class="layer-option" aria-pressed="false" disabled>Nhìn từ trên</button><button id="last-layer-mask" class="layer-option" aria-pressed="true" disabled>Chỉ tầng U</button><button id="pll-arrows-toggle" class="layer-option" aria-pressed="true">Mũi tên PLL</button><span id="last-layer-note">B ở trên · F ở dưới hình</span></div>
+                <div id="cube-stage" class="cube-stage is-inspecting" aria-busy="true">
+                  <div class="stage-topline"><span><span class="up-face" aria-hidden="true"></span>U vàng · F đỏ · R xanh dương</span><button id="reset-camera" class="icon-button" aria-label="Góc nhìn mặc định" title="Đặt lại góc nhìn" disabled><i class="ph ph-corners-out" aria-hidden="true"></i></button></div>
+                  <div id="player-mount" class="player-mount"></div>
+                  <div id="last-layer-mount" class="last-layer-view" hidden></div>
+                  <div id="player-loading" class="player-loading" role="status"><div class="loading-cube" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>Đang dựng khối Rubik...</p><button id="cancel-player-load" class="text-button">Dừng tải mô phỏng</button></div>
+                  <div id="player-error" class="player-error" role="alert" hidden><i class="ph ph-warning-circle" aria-hidden="true"></i><strong>Chưa thể hiển thị khối 3D</strong><p id="player-error-text">Vui lòng bật WebGL hoặc thử trình duyệt Chrome / Edge mới.</p><button id="retry-player" class="secondary-button">Thử lại</button></div>
+                  <div class="stage-bottomline"><span id="stage-hint">Kéo để xoay · Cuộn để thu phóng</span><button id="inspect-toggle" class="inspect-button" aria-pressed="true" title="Bật hoặc khóa thao tác kéo xoay khối 3D" disabled><i class="ph ph-hand" aria-hidden="true"></i>Xoay 3D</button></div>
+                </div>
+
+                <div class="viewer-lower">
+                <div class="playback-panel">
+                  <div class="timeline-label"><span id="playback-status" role="status" aria-live="polite">Sẵn sàng</span><span>Bước <b id="current-step">0</b><span class="muted"> / </span><span id="total-steps">14</span></span></div>
+                  <label for="timeline" class="sr-only">Tiến độ công thức</label><input id="timeline" class="timeline" type="range" min="0" max="1000" step="1" value="0" disabled />
+                  <div class="playback-controls flex items-center justify-between gap-3">
+                    <div class="transport-controls flex items-center gap-1.5">
+                      <button id="reset-animation" class="icon-button" aria-label="Đặt lại công thức (Reset)" title="Đặt lại (R)" disabled><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i><span>Đặt lại</span></button>
+                      <button id="step-back" class="icon-button" aria-label="Bước trước" title="Bước trước (←)" disabled><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+                      <button id="play-pause" class="play-button" aria-label="Phát công thức (Play)" aria-pressed="false" disabled><i class="ph-fill ph-play" aria-hidden="true"></i><span>Phát</span></button>
+                      <button id="step-forward" class="icon-button" aria-label="Bước tiếp theo" title="Bước tiếp theo (→)" disabled><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="speed-controls" role="group" aria-label="Tốc độ phát"><button data-speed="0.5" aria-pressed="false">0.5×</button><button data-speed="1" class="is-active" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">2×</button></div>
+                  </div>
+                </div>
+                <div class="algorithm-detail">
+                  <div class="detail-heading flex items-center justify-between"><h3>Công thức</h3><div class="formula-actions"><button id="toggle-formula" class="text-button" aria-pressed="false"><i class="ph ph-eye-slash" aria-hidden="true"></i><span>Ẩn công thức</span></button><button id="copy-algorithm" class="text-button" aria-label="Sao chép công thức"><i class="ph ph-copy" aria-hidden="true"></i><span>Sao chép</span></button></div></div>
+                  <div id="move-tokens" class="move-tokens" role="group" aria-label="Các bước xoay, bấm để chuyển đến một bước"></div>
+                  <div id="formula-hidden" class="formula-hidden" hidden><i class="ph ph-brain" aria-hidden="true"></i><p>Thử tự nhớ các bước xoay.<br /><span>Bấm “Hiện công thức” khi cần gợi ý.</span></p></div>
+                  <p id="move-explanation" class="move-explanation" aria-live="off">Bấm một ký hiệu để xem hướng xoay.</p>
+                </div>
+                <div class="viewer-reference">
+                  <div class="practice-controls"><button id="loop-toggle" class="practice-toggle" aria-pressed="false" title="Chỉ lặp sau khi bạn nhấn Phát, có khoảng nghỉ"><i class="ph ph-repeat" aria-hidden="true"></i>Lặp công thức</button><span id="loop-count" aria-label="Số lượt công thức đã chạy xong">0 lượt</span><p class="manual-play-note">Nhấn Phát để xem từng bước. Tạm dừng để xoay theo.</p></div>
+                  <div class="detail-bottomline"><button id="mark-learned" class="learn-button" aria-pressed="false"><i class="ph ph-check-circle" aria-hidden="true"></i><span>Đánh dấu đã thuộc</span></button></div>
+                  <dl class="cube-palette" aria-label="Quy ước màu của khối hoàn chỉnh">
+                    <div><dt><span class="face-swatch cube-color-U" aria-hidden="true"></span><span>U · Trên</span></dt><dd>Vàng</dd></div>
+                    <div><dt><span class="face-swatch cube-color-F" aria-hidden="true"></span><span>F · Trước</span></dt><dd>Đỏ</dd></div>
+                    <div><dt><span class="face-swatch cube-color-R" aria-hidden="true"></span><span>R · Phải</span></dt><dd>Xanh dương</dd></div>
+                    <div><dt><span class="face-swatch cube-color-D" aria-hidden="true"></span><span>D · Dưới</span></dt><dd>Trắng</dd></div>
+                    <div><dt><span class="face-swatch cube-color-B" aria-hidden="true"></span><span>B · Sau</span></dt><dd>Cam</dd></div>
+                    <div><dt><span class="face-swatch cube-color-L" aria-hidden="true"></span><span>L · Trái</span></dt><dd>Xanh lá</dd></div>
+                  </dl>
+                </div>
+                </div>
+              </div>
+              <div class="practice-tip"><span class="tip-icon"><i class="ph ph-lightbulb" aria-hidden="true"></i></span><p><strong>Chậm một chút, nhớ lâu hơn.</strong><br />Thử tốc độ 0.5× và xoay theo từng bước trên khối Rubik của bạn.</p></div>
+              <div class="keyboard-hints"><span><kbd>Space</kbd> Phát / Dừng</span><span><kbd>←</kbd><kbd>→</kbd> Từng bước</span><span><kbd>R</kbd> Đặt lại</span></div>
+            </section>
+          </div>
+          <footer class="page-footer"><span>Mỗi công thức là một bước tiến.</span><span>41 F2L + 57 OLL + 21 PLL <i class="ph ph-cube" aria-hidden="true"></i></span></footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-title">
+      <div class="dialog-topline"><span class="dialog-icon"><i class="ph ph-book-open-text" aria-hidden="true"></i></span><button id="close-guide" class="icon-button" aria-label="Đóng hướng dẫn"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+      <h2 id="guide-title">Đọc công thức, thật dễ.</h2>
+      <p>Giữ mặt vàng ở trên, mặt trắng ở dưới, mặt đỏ hướng về bạn, mặt xanh dương bên phải. Hướng xoay được tính khi nhìn thẳng vào mặt đang xoay.</p>
+      <div class="notation-grid"><div><kbd>R</kbd><span>Mặt phải</span></div><div><kbd>L</kbd><span>Mặt trái</span></div><div><kbd>U</kbd><span>Mặt trên</span></div><div><kbd>D</kbd><span>Mặt dưới</span></div><div><kbd>F</kbd><span>Mặt trước</span></div><div><kbd>B</kbd><span>Mặt sau</span></div></div>
+      <div class="notation-rules"><p><code>R</code><span>Xoay mặt phải 90° theo chiều kim đồng hồ.</span></p><p><code>R'</code><span>Xoay mặt phải 90° ngược chiều kim đồng hồ.</span></p><p><code>R2</code><span>Xoay mặt phải 180° (vẫn tính là một bước).</span></p><p><code>r, l, u</code><span>Xoay đồng thời 2 lớp của mặt tương ứng.</span></p><p><code>M</code><span>Lớp giữa trái / phải, cùng chiều với L.</span></p><p><code>x, y, z</code><span>Xoay cả khối theo trục R, U, F tương ứng.</span></p></div>
+      <div class="guide-callout"><strong>F2L, OLL và PLL khác nhau thế nào?</strong><p>F2L ghép góc và cạnh vào hai tầng đầu. OLL định hướng tầng cuối; PLL đưa các mảnh tầng cuối về đúng vị trí. Với quy ước U vàng/D trắng của trang này, F2L dùng khe trước-phải (FR) và dấu cộng trắng ở dưới; OLL hoàn thiện mặt vàng. Mô phỏng dựng case từ công thức nghịch đảo nên phát hết sẽ trở về khối hoàn chỉnh.</p></div>
+      <p class="guide-inspect">OLL/PLL mặc định mở ở <strong>Xem 2D</strong>: mặt U ở giữa, hàng sticker B/R/F/L trải quanh bốn cạnh. OLL dùng vàng/xám để nhận diện hướng. Mũi tên PLL chỉ từ vị trí hiện tại đến vị trí cần về khi giải: xanh cho cạnh, đỏ cho góc; chỉ hiện ở đầu case.</p>
+      <p class="guide-inspect"><strong>Xem 3D</strong> đặt lại góc phối cảnh tiêu chuẩn để nhìn rõ mặt trên, trước và phải. <strong>Nhìn từ trên</strong> bật góc trực giao khi cần. Nút <strong>Chỉ tầng U</strong> ẩn tầng giữa và tầng dưới, giữ nguyên góc nhìn và độ phóng. Kéo chuột hoặc vuốt để quan sát, cuộn hoặc chụm để thu phóng. <strong>Góc nhìn mặc định</strong> đưa camera về hướng ban đầu. Chuyển 2D/3D giữ nguyên bước công thức.</p>
+      <p class="guide-inspect"><strong>Điều khiển:</strong> case luôn mở đứng yên. Nhấn Play để chạy, Pause để dừng ngay, rồi Play để tiếp tục. Reset đưa về đầu case. “Lặp công thức” chỉ chạy sau khi bạn nhấn Play, nghỉ 1 giây giữa các lượt. Dùng “Ẩn công thức” để thử trí nhớ.</p>
+      <button id="guide-done" class="primary-button">Bắt đầu luyện tập <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+    </dialog>
+    <dialog id="backup-dialog" class="guide-dialog backup-dialog" aria-labelledby="backup-title">
+      <div class="dialog-topline"><span class="dialog-icon"><i class="ph ph-cloud-arrow-down" aria-hidden="true"></i></span><button id="close-backup" class="icon-button" aria-label="Đóng sao lưu"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+      <h2 id="backup-title">Giữ lại tiến trình học.</h2>
+      <p>Tải bản sao lưu để chuyển tiến trình sang trình duyệt hoặc thiết bị khác.</p>
+      <div class="backup-summary"><span><strong data-saved-count>0</strong> công thức đã lưu</span><span><strong data-learned-count>0</strong> công thức đã thuộc</span></div>
+      <button id="export-progress" class="primary-button"><i class="ph ph-download-simple" aria-hidden="true"></i>Tải bản sao lưu</button>
+      <div class="import-section"><label for="import-progress">Nhập tiến trình từ tệp JSON</label><p id="import-help">Các công thức được gộp với tiến trình hiện tại. Tệp tối đa 128 KB.</p><input id="import-progress" type="file" accept="application/json,.json" aria-describedby="import-help" /></div>
+      <p id="backup-status" class="backup-status" role="status" hidden></p>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <noscript><p class="noscript-message">Vui lòng bật JavaScript để xem khối Rubik 3D và tra cứu công thức.</p></noscript>
+    <div id="timer-root"></div>
+  </body>
+</html>
